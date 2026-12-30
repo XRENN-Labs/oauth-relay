@@ -2,22 +2,59 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>EdgeGuardian OAuth relay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XRENN™ EdgeGuardian</title>
 <meta name="robots" content="noindex">
+<style>
+  :root {
+    --xrenn-dark: #0a0e27;
+    --xrenn-blue: #0066cc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--xrenn-dark);
+    background-image: radial-gradient(circle at 50% 0%, rgba(0, 102, 204, 0.25), transparent 60%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e6e9f5;
+  }
+  .card {
+    width: min(90vw, 420px);
+    padding: 40px 36px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+  .wordmark {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--xrenn-blue);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #a6adc9;
+    margin: 0;
+  }
+</style>
 </head>
 <body>
-<p id="msg">Connecting to your EdgeGuardian appliance...</p>
-<script>
-// This page only runs in the browser of an admin who just completed Google
-// consent. It never talks to a server, stores nothing, and forwards nothing
-// but the query string Google appended -- the bounce target is hardcoded on
-// purpose so this can never become an open redirect for anything else.
-var params = new URLSearchParams(window.location.search);
-if (params.get('code') || params.get('error')) {
-  window.location.replace('https://edgeguardian.local/api/v1/settings/alerts/oauth/google/callback' + window.location.search);
-} else {
-  document.getElementById('msg').textContent = 'Invalid request. Close this tab and try again from the EdgeGuardian app.';
-}
-</script>
+<div class="card">
+  <div class="wordmark">XRENN™ EdgeGuardian</div>
+  <h1>OAuth relay</h1>
+  <p>This domain only handles OAuth sign-in redirects for XRENN™ EdgeGuardian appliances. There's nothing else to see here.</p>
+</div>
 </body>
 </html>
