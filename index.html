@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EdgeGuardian OAuth relay</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<p id="msg">Connecting to your EdgeGuardian appliance...</p>
+<script>
+// This page only runs in the browser of an admin who just completed Google
+// consent. It never talks to a server, stores nothing, and forwards nothing
+// but the query string Google appended -- the bounce target is hardcoded on
+// purpose so this can never become an open redirect for anything else.
+var params = new URLSearchParams(window.location.search);
+if (params.get('code') || params.get('error')) {
+  window.location.replace('https://edgeguardian.local/api/v1/settings/alerts/oauth/google/callback' + window.location.search);
+} else {
+  document.getElementById('msg').textContent = 'Invalid request. Close this tab and try again from the EdgeGuardian app.';
+}
+</script>
+</body>
+</html>
